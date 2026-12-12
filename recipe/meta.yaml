@@ -137,7 +137,8 @@ outputs:
         - pulseaudio --version
         # make sure the daemon from this package is running first
         - pulseaudio --check && pulseaudio --kill
-        - pulseaudio --start --daemonize
+        # fail fast instead of hanging until the CI job times out
+        - timeout -k 10 300 pulseaudio --start --daemonize
         - pulseaudio --check
         - pacmd stat
         - pamon --version
